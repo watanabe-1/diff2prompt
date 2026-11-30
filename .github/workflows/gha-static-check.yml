@@ -11,7 +11,7 @@ permissions: {}
 jobs:
   gha-static-check:
     name: GHA static checks status check
-    uses: watanabe-1/github-actions-common/.github/workflows/gha-static-check.yml@15224360f072051b948762dee6dc85bad60a17f2 # v1.2.6
+    uses: watanabe-1/github-actions-common/.github/workflows/gha-static-check.yml@6b1712fc1451efbeb1f9fcd8389203abcfe918e7 # v1.2.7
     permissions:
       contents: read
       checks: write
