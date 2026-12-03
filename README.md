@@ -227,6 +227,105 @@ requirement and patch/minor auto-merge policy apply; major updates require revie
 The extension version used by the shared autofix workflow is managed in
 `watanabe-1/github-actions-common`.
 
+### Bot PR approval event policy
+
+GitHub's default Actions event policy blocks `pull_request_target` in affected
+public repositories. The Dependabot approval workflow needs this event to approve
+Dependabot PRs with repository permissions, because Dependabot-triggered
+`pull_request` runs receive a read-only token. Renovate creates PR branches in this
+repository, so its approval workflow uses `pull_request` with `pull-requests: write`
+instead. Both approval workflows only read PR metadata and call the GitHub API;
+they must not check out or execute PR code. Their shared workflows check the bot
+identity, repository, default branch, and draft state before approving.
+
+#### Manual GitHub setting
+
+This policy is managed in GitHub, not loaded from repository files. Editing or
+merging this document does not change the setting.
+
+A repository administrator can inspect the
+[bot PR approval policy](https://github.com/watanabe-1/diff2prompt/settings/actions/rules/20728)
+under **Settings > Actions > Policies**. If that policy has been deleted, find or
+create a policy named **Allow bot PR approval events** there. Inspect existing
+policies first to avoid duplicates.
+
+Set enforcement to **active** and allow `pull_request_target` for exactly this
+workflow path, with no excluded paths. If updating an existing policy, remove
+the Renovate approval workflow from its included paths:
+
+- `.github/workflows/dependabot-auto-merge.yml`
+
+Other workflows are outside this exception. Keep the exception scoped when adding
+or renaming workflows, and review shared workflow changes before updating their
+SHA. Save the policy in GitHub, then read it back to verify the setting.
+
+#### API reference
+
+To inspect the policies through the API:
+
+```bash
+gh api repos/watanabe-1/diff2prompt/actions/policies
+```
+
+Read the named policy by its ID (currently `20728`):
+
+```bash
+gh api repos/watanabe-1/diff2prompt/actions/policies/20728
+```
+
+The following is a reference request body for the Actions policies API, not an
+automatically applied repository configuration. To apply it through the API, use
+`POST /repos/watanabe-1/diff2prompt/actions/policies` if the named policy does not
+exist, or `PUT /repos/watanabe-1/diff2prompt/actions/policies/POLICY_ID` to update
+the existing policy after inspecting its current rules.
+
+```json
+{
+  "name": "Allow bot PR approval events",
+  "enforcement": "active",
+  "conditions": {
+    "workflow_path": {
+      "include": [".github/workflows/dependabot-auto-merge.yml"],
+      "exclude": []
+    }
+  },
+  "rules": [
+    {
+      "type": "restrict_action_events",
+      "parameters": {
+        "allowed_events": ["pull_request_target"]
+      }
+    }
+  ]
+}
+```
+
+After saving, read the policy back and verify active enforcement, the exact
+Dependabot workflow path, and the event allowlist. Other applicable policies must
+also permit the run; preserve existing Actions protections and branch requirements.
+
+#### Verify or revoke the exception
+
+For a blocked run, inspect **Summary > Annotations** and **Settings > Actions >
+Policy insights**. A policy denial can cause `startup_failure` before any job or
+log is created. After applying the policy, re-run the blocked bot approval workflow
+and check its result and the PR reviews. If re-running is unavailable, use a normal
+supported PR event rather than closing and reopening the PR. Restoring approval
+may allow a PR with auto-merge enabled to merge once all branch requirements pass.
+
+To revoke this exception, inspect the named policy's ID and contents, then delete
+that exact policy in Settings or with `gh api --method DELETE
+repos/watanabe-1/diff2prompt/actions/policies/POLICY_ID`. List the remaining
+applicable policies and confirm that none permits `pull_request_target` for this
+path, so GitHub's default restriction applies again. Revoking the exception does
+not remove existing reviews or cancel auto-merge already enabled on a PR.
+
+See GitHub's documentation on
+[`pull_request_target` protections](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target)
+and [workflow execution policies](https://docs.github.com/en/actions/how-tos/administer/control-workflow-execution).
+
+### Development workflow
+
 1. Fork and create a feature branch.
 
 2. Add tests for new behaviors.
