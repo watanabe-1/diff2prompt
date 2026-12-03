@@ -12,7 +12,7 @@ concurrency:
 jobs:
   autofix:
     name: Autofix
-    uses: watanabe-1/github-actions-common/.github/workflows/autofix.yml@6b1712fc1451efbeb1f9fcd8389203abcfe918e7 # v1.2.7
+    uses: watanabe-1/github-actions-common/.github/workflows/autofix.yml@ab2a5608f4aea0504e405044671d5438da5fe3d9 # v1.2.10
     permissions:
       contents: write # needed for autofix-ci/action to push fixes
       pull-requests: write # needed for autofix-ci/action to update the pull request
