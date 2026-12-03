@@ -1,9 +1,9 @@
 name: Renovate auto approve
 
 on:
-  # pull_request_target is required so the workflow can approve trusted Renovate PRs.
+  # Same-repository Renovate PRs can be approved with pull_request permissions.
   # The called workflow gates on bot login/type, same repository head/base, default branch, branch prefix, label, and non-draft state.
-  pull_request_target: # zizmor: ignore[dangerous-triggers]
+  pull_request:
     types:
       - opened
       - reopened
@@ -16,7 +16,7 @@ permissions: {}
 jobs:
   approve:
     name: Auto approve Renovate PR
-    uses: watanabe-1/github-actions-common/.github/workflows/renovate-auto-approve.yml@0e9b6763a2f343233b82faed14089cf328d8f4b3 # v1.2.5
+    uses: watanabe-1/github-actions-common/.github/workflows/renovate-auto-approve.yml@6b1712fc1451efbeb1f9fcd8389203abcfe918e7 # v1.2.7
     permissions:
       pull-requests: write # required to submit PR approval review
     with:
