@@ -208,7 +208,7 @@ After changing workflow dependencies, run:
 
 ```bash
 # gh is versioned in aqua/aqua.yaml; authenticate with gh auth login first.
-gh extension install github/gh-actions-lock --pin v0.4.1
+gh extension install github/gh-actions-lock --pin v0.5.1
 gh actions-lock
 gh actions-lock --verify
 ```
