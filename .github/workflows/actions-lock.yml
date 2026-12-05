@@ -22,7 +22,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup toolchain
-        uses: watanabe-1/github-actions-common/actions/setup-toolchain@v1.2.10
+        uses: watanabe-1/github-actions-common/actions/setup-toolchain@v1.2.11
         with:
           setup-aqua: "true"
 
