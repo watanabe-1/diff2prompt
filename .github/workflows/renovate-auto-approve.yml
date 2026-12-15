@@ -16,7 +16,7 @@ permissions: {}
 jobs:
   approve:
     name: Auto approve Renovate PR
-    uses: watanabe-1/github-actions-common/.github/workflows/renovate-auto-approve.yml@26b4e2a9306261f9d402efe4065cee47e9037861 # v1.2.19
+    uses: watanabe-1/github-actions-common/.github/workflows/renovate-auto-approve.yml@4054b3f8ac442c73a3f9d5774ad94d8a1e36208c # v1.2.21
     permissions:
       pull-requests: write # required to submit PR approval review
     with:
