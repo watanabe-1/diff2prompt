@@ -5,28 +5,28 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/actions-lock.yml':
         - 'actions/checkout@v7.0.1'
-        - 'watanabe-1/github-actions-common@v1.2.21'
+        - 'watanabe-1/github-actions-common@v1.2.24'
     '.github/workflows/add-version-to-pr-title.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/autofix.yml': []
     '.github/workflows/bun-test.yml':
         - 'actions/checkout@v7.0.1'
-        - 'watanabe-1/github-actions-common@v1.2.21'
+        - 'watanabe-1/github-actions-common@v1.2.24'
     '.github/workflows/create-release-pr.yml':
         - 'actions/checkout@v7.0.1'
         - 'peter-evans/create-pull-request@v8.1.3'
-        - 'watanabe-1/github-actions-common@v1.2.21'
+        - 'watanabe-1/github-actions-common@v1.2.24'
     '.github/workflows/dependabot-auto-merge.yml': []
     '.github/workflows/gha-static-check.yml': []
     '.github/workflows/node-test.yml':
         - 'actions/checkout@v7.0.1'
         - 'davelosert/vitest-coverage-report-action@v2.13.2'
-        - 'watanabe-1/github-actions-common@v1.2.21'
+        - 'watanabe-1/github-actions-common@v1.2.24'
     '.github/workflows/pr-auto-approve.yaml': []
     '.github/workflows/pr-labeler.yml': []
     '.github/workflows/release-on-merge.yml':
         - 'actions/checkout@v7.0.1'
-        - 'watanabe-1/github-actions-common@v1.2.21'
+        - 'watanabe-1/github-actions-common@v1.2.24'
     '.github/workflows/renovate-auto-approve.yml': []
     '.github/workflows/renovate.yml':
         - 'actions/checkout@v7.0.1'
@@ -78,9 +78,9 @@ dependencies:
         commit: 'sha1-0f8f1d776438c9c3eac685549bef128e74fc332d'
         owner_id: 38656520
         repo_id: 252754603
-    'watanabe-1/github-actions-common@v1.2.21':
-        ref: 'v1.2.21'
-        commit: 'sha1-4054b3f8ac442c73a3f9d5774ad94d8a1e36208c'
+    'watanabe-1/github-actions-common@v1.2.24':
+        ref: 'v1.2.24'
+        commit: 'sha1-71eef900624f82cced9b167fcf4fc9cb2fabaf4d'
         owner_id: 96782802
         repo_id: 1381583967
         uses:
