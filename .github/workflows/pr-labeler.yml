@@ -9,7 +9,7 @@ permissions: {}
 jobs:
   label:
     name: Label pull request
-    uses: watanabe-1/github-actions-common/.github/workflows/pr-labeler.yml@71eef900624f82cced9b167fcf4fc9cb2fabaf4d # v1.2.24
+    uses: watanabe-1/github-actions-common/.github/workflows/pr-labeler.yml@f05b6bd97bfd1561343972fdac224f8725b0330b # v1.2.26
     permissions:
       contents: read
       pull-requests: write
