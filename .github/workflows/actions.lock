@@ -5,32 +5,32 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/actions-lock.yml':
         - 'actions/checkout@v7.0.1'
-        - 'watanabe-1/github-actions-common@v1.2.26'
+        - 'watanabe-1/github-actions-common@v1.2.27'
     '.github/workflows/add-version-to-pr-title.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/autofix.yml': []
     '.github/workflows/bun-test.yml':
         - 'actions/checkout@v7.0.1'
-        - 'watanabe-1/github-actions-common@v1.2.26'
+        - 'watanabe-1/github-actions-common@v1.2.27'
     '.github/workflows/create-release-pr.yml':
         - 'actions/checkout@v7.0.1'
         - 'peter-evans/create-pull-request@v8.1.4'
-        - 'watanabe-1/github-actions-common@v1.2.26'
+        - 'watanabe-1/github-actions-common@v1.2.27'
     '.github/workflows/dependabot-auto-merge.yml': []
     '.github/workflows/gha-static-check.yml': []
     '.github/workflows/node-test.yml':
         - 'actions/checkout@v7.0.1'
         - 'davelosert/vitest-coverage-report-action@v2.13.2'
-        - 'watanabe-1/github-actions-common@v1.2.26'
+        - 'watanabe-1/github-actions-common@v1.2.27'
     '.github/workflows/pr-auto-approve.yaml': []
     '.github/workflows/pr-labeler.yml': []
     '.github/workflows/release-on-merge.yml':
         - 'actions/checkout@v7.0.1'
-        - 'watanabe-1/github-actions-common@v1.2.26'
+        - 'watanabe-1/github-actions-common@v1.2.27'
     '.github/workflows/renovate-auto-approve.yml': []
     '.github/workflows/renovate.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/create-github-app-token@v3.4.0'
+        - 'actions/create-github-app-token@v3.5.0'
         - 'renovatebot/github-action@v48.0.3'
 dependencies:
     'actions/cache@v5.0.3':
@@ -43,9 +43,9 @@ dependencies:
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
-    'actions/create-github-app-token@v3.4.0':
-        ref: 'v3.4.0'
-        commit: 'sha1-f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc'
+    'actions/create-github-app-token@v3.5.0':
+        ref: 'v3.5.0'
+        commit: 'sha1-acaece7d8da19e4b5d04e168913c70a76932682e'
         owner_id: 44036562
         repo_id: 642580244
     'actions/setup-node@v6.4.0':
@@ -78,9 +78,9 @@ dependencies:
         commit: 'sha1-cd01a7e29b5091242878d716318b19d554f7ee30'
         owner_id: 38656520
         repo_id: 252754603
-    'watanabe-1/github-actions-common@v1.2.26':
-        ref: 'v1.2.26'
-        commit: 'sha1-f05b6bd97bfd1561343972fdac224f8725b0330b'
+    'watanabe-1/github-actions-common@v1.2.27':
+        ref: 'v1.2.27'
+        commit: 'sha1-a20ec913e8c6a6285dead152fae169b7e95306e4'
         owner_id: 96782802
         repo_id: 1381583967
         uses:
