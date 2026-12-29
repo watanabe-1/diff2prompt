@@ -15,7 +15,7 @@ permissions: {}
 jobs:
   auto-merge:
     name: Auto approve and enable auto-merge
-    uses: watanabe-1/github-actions-common/.github/workflows/dependabot-auto-merge.yml@a20ec913e8c6a6285dead152fae169b7e95306e4 # v1.2.27
+    uses: watanabe-1/github-actions-common/.github/workflows/dependabot-auto-merge.yml@37c93e3b972f6aeb1695cdee6e94e70e04d17a74 # v1.2.31
     permissions:
       contents: write # required to enable GitHub auto-merge
       pull-requests: write # required to read Dependabot metadata and submit approval review
