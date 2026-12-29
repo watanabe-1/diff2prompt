@@ -5,33 +5,33 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/actions-lock.yml':
         - 'actions/checkout@v7.0.1'
-        - 'watanabe-1/github-actions-common@v1.2.27'
+        - 'watanabe-1/github-actions-common@v1.2.31'
     '.github/workflows/add-version-to-pr-title.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/autofix.yml': []
     '.github/workflows/bun-test.yml':
         - 'actions/checkout@v7.0.1'
-        - 'watanabe-1/github-actions-common@v1.2.27'
+        - 'watanabe-1/github-actions-common@v1.2.31'
     '.github/workflows/create-release-pr.yml':
         - 'actions/checkout@v7.0.1'
         - 'peter-evans/create-pull-request@v8.1.4'
-        - 'watanabe-1/github-actions-common@v1.2.27'
+        - 'watanabe-1/github-actions-common@v1.2.31'
     '.github/workflows/dependabot-auto-merge.yml': []
     '.github/workflows/gha-static-check.yml': []
     '.github/workflows/node-test.yml':
         - 'actions/checkout@v7.0.1'
         - 'davelosert/vitest-coverage-report-action@v2.13.2'
-        - 'watanabe-1/github-actions-common@v1.2.27'
+        - 'watanabe-1/github-actions-common@v1.2.31'
     '.github/workflows/pr-auto-approve.yaml': []
     '.github/workflows/pr-labeler.yml': []
     '.github/workflows/release-on-merge.yml':
         - 'actions/checkout@v7.0.1'
-        - 'watanabe-1/github-actions-common@v1.2.27'
+        - 'watanabe-1/github-actions-common@v1.2.31'
     '.github/workflows/renovate-auto-approve.yml': []
     '.github/workflows/renovate.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/create-github-app-token@v3.5.0'
-        - 'renovatebot/github-action@v48.0.3'
+        - 'renovatebot/github-action@v48.0.4'
 dependencies:
     'actions/cache@v5.0.3':
         ref: 'v5.0.3'
@@ -73,14 +73,14 @@ dependencies:
         commit: 'sha1-197560e40247a4a511e4a792e6dbcfbcabd37b03'
         owner_id: 18365890
         repo_id: 197176365
-    'renovatebot/github-action@v48.0.3':
-        ref: 'v48.0.3'
-        commit: 'sha1-cd01a7e29b5091242878d716318b19d554f7ee30'
+    'renovatebot/github-action@v48.0.4':
+        ref: 'v48.0.4'
+        commit: 'sha1-6207c0d561960041bfbfef7521f6603c895b286a'
         owner_id: 38656520
         repo_id: 252754603
-    'watanabe-1/github-actions-common@v1.2.27':
-        ref: 'v1.2.27'
-        commit: 'sha1-a20ec913e8c6a6285dead152fae169b7e95306e4'
+    'watanabe-1/github-actions-common@v1.2.31':
+        ref: 'v1.2.31'
+        commit: 'sha1-37c93e3b972f6aeb1695cdee6e94e70e04d17a74'
         owner_id: 96782802
         repo_id: 1381583967
         uses:
